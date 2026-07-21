@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -40,9 +39,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
+    <html lang="en" data-scroll-behavior="smooth">
       <body className={`${bungee.variable} ${newsreader.variable} min-h-full antialiased`}>
-        <ThemeProvider><TooltipProvider>{children}<Toaster richColors /></TooltipProvider></ThemeProvider>
+        <TooltipProvider>{children}<Toaster richColors /></TooltipProvider>
       </body>
     </html>
   );

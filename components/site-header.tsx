@@ -1,7 +1,6 @@
 import Link from "next/link"
 import { FilePlus2 } from "lucide-react"
 import { ComplianceKitLogo } from "@/components/compliance-kit-logo"
-import { ThemeToggle } from "./theme-toggle"
 
 export function SiteHeader({ compact = false }: { compact?: boolean }) {
   return (
@@ -10,8 +9,8 @@ export function SiteHeader({ compact = false }: { compact?: boolean }) {
         <Link href="/" aria-label="ComplianceKit home" className="outline-none focus-visible:rounded-full focus-visible:ring-2 focus-visible:ring-ring">
           <ComplianceKitLogo compact={compact} />
         </Link>
-        <nav className="flex items-center gap-2" aria-label="Primary navigation">
-          {!compact && (
+        {!compact && (
+          <nav className="flex items-center gap-2" aria-label="Primary navigation">
             <Link
               href="/generator"
               className="inline-flex min-h-10 items-center gap-2 rounded-full border border-primary bg-primary px-3.5 text-sm font-semibold text-primary-foreground outline-none transition hover:-translate-y-0.5 hover:border-foreground hover:bg-foreground hover:text-background focus-visible:ring-2 focus-visible:ring-ring"
@@ -19,9 +18,8 @@ export function SiteHeader({ compact = false }: { compact?: boolean }) {
               <FilePlus2 aria-hidden="true" className="size-[1.05rem]" />
               <span>Create policy</span>
             </Link>
-          )}
-          <ThemeToggle />
-        </nav>
+          </nav>
+        )}
       </div>
     </header>
   )

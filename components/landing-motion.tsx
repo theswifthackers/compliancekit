@@ -29,7 +29,8 @@ export function LandingMotion({ children }: { children: ReactNode }) {
       const copy = gsap.utils.toArray<HTMLElement>(".workflow-copy")
       gsap.set(cards[0], { x: 0, y: 0, scale: 1, opacity: 1, zIndex: 3 })
       gsap.set(cards.slice(1), { xPercent: 108, opacity: 0, zIndex: 3 })
-      gsap.set(copy.slice(1), { opacity: .35 })
+      gsap.set(copy, { opacity: .2 })
+      gsap.set(copy[0], { opacity: 1 })
 
       const story = gsap.timeline({
         defaults: { ease: "none" },
@@ -37,7 +38,7 @@ export function LandingMotion({ children }: { children: ReactNode }) {
           trigger: ".workflow-section",
           start: "top top",
           end: "bottom bottom",
-          scrub: 1,
+          scrub: 1.4,
           invalidateOnRefresh: true,
         },
       })
@@ -53,8 +54,8 @@ export function LandingMotion({ children }: { children: ReactNode }) {
         story
           .to(previous, { x: -10, y: -7, scale: .992, opacity: 1, duration: .7 }, "<")
           .to(card, { xPercent: 0, x: 0, y: 0, scale: 1, opacity: 1, duration: .7 }, "<")
-          .to(copy[index], { opacity: .35, duration: .2 }, "<")
-          .to(copy[index + 1], { opacity: 1, duration: .25 }, "<.45")
+          .to(copy[index], { opacity: .2, duration: .35 }, "<")
+          .to(copy[index + 1], { opacity: 1, duration: .35 }, "<")
       })
     })
 
