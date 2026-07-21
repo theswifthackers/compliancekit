@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ComplianceKit
 
-## Getting Started
+A static, local-first toolkit for creating app Privacy Policies and Terms & Conditions. It is built with Next.js 16, React 19, TypeScript, Tailwind CSS 4, GSAP, and shadcn/ui.
 
-First, run the development server:
+## Privacy model
+
+- Form answers are processed in the browser.
+- Drafts are stored only in the browser's `localStorage` under the legacy-compatible `app-policy-generator:draft:v1` key.
+- There are no accounts, analytics, advertising, cookies, databases, or form-submission endpoints.
+- HTML, XML, JSON, Markdown, text, and print/PDF exports are created with browser APIs.
+
+The generated documents are customizable templates and are not legal advice or a guarantee of compliance.
+
+## Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`. The main generator is at `/generator/`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Quality checks:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
 
-## Learn More
+## Static hosting
 
-To learn more about Next.js, take a look at the following resources:
+`next.config.ts` uses `output: "export"`. After `npm run build`, deploy the generated `out/` directory to any static host.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Generated standalone HTML files contain their own styles and no runtime dependencies. Upload the file to a stable, publicly accessible HTTPS URL, then use that URL in App Store Connect or Google Play Console.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Template maintenance
 
-## Deploy on Vercel
+- The draft schema version is defined in `lib/policy/types.ts` and validated in `lib/policy/schema.ts`.
+- The legal template version is defined in `lib/policy/constants.ts`.
+- Conditional document generation lives in `lib/policy/generator.ts`.
+- All export formats consume the same neutral document model in `lib/policy/exporters.ts`.
+- When template language changes materially, increment `TEMPLATE_VERSION` and add regression tests for affected clauses.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Review third-party service URLs and official platform guidance periodically. Do not add a clause that asserts a practice unless the wizard captures the information needed to support that assertion.
