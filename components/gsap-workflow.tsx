@@ -42,9 +42,8 @@ export function GsapWorkflow() {
     <section id="workflow" className="workflow-section relative border-b border-foreground/15 bg-background lg:min-h-[320vh]">
       <div className="workflow-stage grid w-full items-center gap-10 px-5 py-20 lg:sticky lg:top-[4.5rem] lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[minmax(0,.82fr)_minmax(0,1.18fr)] lg:py-10 lg:pr-8 lg:pl-12 xl:pr-12 xl:pl-20">
         <div className="min-w-0">
-          <h2 className="mt-5 max-w-xl font-display text-[clamp(1.9rem,2.55vw,3.25rem)] font-normal uppercase leading-[1.08] tracking-normal">
-            <span className="block whitespace-nowrap">Three quiet steps.</span>
-            <span className="block whitespace-nowrap">One clear kit.</span>
+          <h2 className="mt-5 max-w-xl text-[clamp(2rem,2.8vw,3.1rem)] font-semibold leading-[1.12] tracking-[-0.02em]">
+            From a product profile to files you can ship.
           </h2>
           <div className="mt-10 space-y-6 border-l border-foreground/20 pl-6">
             <div className="workflow-copy">
@@ -74,12 +73,12 @@ export function GsapWorkflow() {
             <div className="card-body app-start-layout">
               <div>
                 <p className="panel-kicker">Step 1 of 3</p>
-                <h3 className="panel-title mt-3">What does this app do?</h3>
-                <p className="panel-lede mt-3">
+                <h3 className="panel-title mt-2">What does this app do?</h3>
+                <p className="panel-lede mt-2">
                   Fill in the product facts once. Those answers decide which disclosures show up later.
                 </p>
               </div>
-              <dl className="profile-sheet mt-8">
+              <dl className="profile-sheet mt-6">
                 {profileRows.map(([label, value]) => (
                   <div key={label} className="profile-row">
                     <dt>{label}</dt>
@@ -87,12 +86,12 @@ export function GsapWorkflow() {
                   </div>
                 ))}
               </dl>
-              <div className="mt-auto border-t border-foreground/12 pt-4">
+              <div className="mt-auto border-t border-foreground/12 pt-3">
                 <div className="flex items-center justify-between text-[.7rem] text-muted-foreground">
                   <span>Saved locally</span>
                   <span>1 / 3</span>
                 </div>
-                <div className="mt-3 h-1 overflow-hidden rounded-sm bg-foreground/10">
+                <div className="mt-2.5 h-1 overflow-hidden rounded-sm bg-foreground/10">
                   <span className="block h-full w-1/3 bg-primary" />
                 </div>
               </div>
@@ -106,11 +105,11 @@ export function GsapWorkflow() {
             </div>
             <div className="card-body">
               <p className="panel-kicker">Draft outline · Section 4</p>
-              <h3 className="panel-title mt-3">What made it into the draft</h3>
-              <p className="panel-lede mt-3">
+              <h3 className="panel-title mt-2">What made it into the draft</h3>
+              <p className="panel-lede mt-2">
                 Harbor Notes collects accounts and runs subscriptions, so those sections stay. Ads do not.
               </p>
-              <ul className="clause-sheet mt-7">
+              <ul className="clause-sheet mt-5">
                 {clauseRows.map((row) => (
                   <li key={row.section} className={row.kept ? "clause-line" : "clause-line is-skipped"}>
                     <span className="clause-mark" aria-hidden="true">
@@ -134,14 +133,14 @@ export function GsapWorkflow() {
               <span>Export</span>
               <FileCheck2 className="size-4 opacity-70" />
             </div>
-            <div className="card-body export-layout relative min-h-[26rem]">
+            <div className="card-body export-layout relative min-h-[24rem]">
               <div className="relative z-10 max-w-[34rem]">
                 <p className="panel-kicker">Step 3 of 3</p>
-                <h3 className="panel-title mt-3">Files ready on this device</h3>
-                <p className="panel-lede mt-3">
+                <h3 className="panel-title mt-2">Files ready on this device</h3>
+                <p className="panel-lede mt-2">
                   Nothing was uploaded. Download what you need, then host or edit it wherever the app lives.
                 </p>
-                <ul className="export-sheet mt-7">
+                <ul className="export-sheet mt-5">
                   {exportFiles.map(([name, hint]) => (
                     <li key={name} className="export-row">
                       <FileText className="size-4 shrink-0 text-primary" strokeWidth={1.75} />
@@ -152,11 +151,11 @@ export function GsapWorkflow() {
                     </li>
                   ))}
                 </ul>
-                <Button render={<Link href="/generator" />} nativeButton={false} className="download-button mt-8">
+                <Button render={<Link href="/generator" />} nativeButton={false} className="download-button mt-6">
                   <Download className="mr-1 size-4" />
                   Download policy kit
                 </Button>
-                <p className="formats mt-5 text-muted-foreground">Also available as XML, TXT, and PDF.</p>
+                <p className="formats mt-4 text-muted-foreground">Also available as XML, TXT, and PDF.</p>
               </div>
             </div>
           </article>
